@@ -1,0 +1,36 @@
+{
+ "rewrites": [
+  {
+   "source": "/prices",
+   "destination": "/prices.html"
+  },
+  {
+   "source": "/prices/",
+   "destination": "/prices.html"
+  },
+  {
+   "source": "/clinic",
+   "destination": "/clinic.html"
+  },
+  {
+   "source": "/clinic/",
+   "destination": "/clinic.html"
+  },
+  {
+   "source": "/booking",
+   "destination": "/booking.html"
+  },
+  {
+   "source": "/booking/",
+   "destination": "/booking.html"
+  },
+  {
+   "source": "/privacy",
+   "destination": "/privacy.html"
+  },
+  {
+   "source": "/privacy/",
+   "destination": "/privacy.html"
+  }
+ ]
+}

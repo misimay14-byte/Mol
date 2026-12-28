@@ -12,11 +12,11 @@
 <!-- GA4: вставити тег тут -->
 <!-- Meta Pixel: вставити тут -->
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-tight-hryvnia.woff2) format("woff2");unicode-range:U+20B4}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-tight-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-17F,U+1E00-1EFF}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-tight-cyrillic.woff2) format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}</style>
+<link rel="preload" href="inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(inter-tight-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2002,U+2009,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(inter-tight-hryvnia.woff2) format("woff2");unicode-range:U+20B4}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(inter-tight-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-17F,U+1E00-1EFF}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(inter-tight-cyrillic.woff2) format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}</style>
 <script>/* адреси сторінок: /prices/, /clinic/ ... */
 const UR=p=>p==='home'?'/':'/'+p+'/',PP=()=>location.pathname.split('/')[1]||'home',GO=p=>{if(PP()===p)return;history.pushState(null,'',UR(p));dispatchEvent(new Event('hashchange'))};
 addEventListener('popstate',()=>dispatchEvent(new Event('hashchange')));
@@ -1242,7 +1242,7 @@ function scene(k,p,z){const cover=Math.max(W/2576,H/1449),yaw=p*2-1,tall=W<H;
   L('body',c);L('screw',c,{s:[0,a*252],k:1,e:[577,890,74,21]});L('crown',c,{s:[0,b*337],k:1,e:[577,893,300,24]})}}
 /* шари готуються по одному, щоб не гальмувати прокручування */
 const q=[],up=()=>{try{if(gl)tex(q[0])}catch(e){flat()}q.shift();if(q.length)setTimeout(()=>requestAnimationFrame(up),70)};
-const load=()=>{if(want)return;want=true;init();for(const n in FM.m){const i=new Image();i.decoding='async';i.src=`film/${n}.webp`;i.decode().then(()=>{IM[n]=i;if(gl){q.push(n);if(q.length===1)requestAnimationFrame(up)}kick()}).catch(()=>{})}};
+const load=()=>{if(want)return;want=true;init();for(const n in FM.m){const i=new Image();i.decoding='async';i.src=`film-${n}.webp`;i.decode().then(()=>{IM[n]=i;if(gl){q.push(n);if(q.length===1)requestAnimationFrame(up)}kick()}).catch(()=>{})}};
 function frame(k,p,e){if(gl){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.87,.89,.905,1);gl.clear(gl.COLOR_BUFFER_BIT)}else{c2.globalAlpha=1;c2.fillStyle='#dee3e7';c2.fillRect(0,0,W,H)}
  scene(k,p,1+e*e*.16);if(e<=0)return;const f=ez(e);
  if(!gl){c2.globalAlpha=f;scene(k+1,0,1.08-.08*f);c2.globalAlpha=1;return}
