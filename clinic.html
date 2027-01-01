@@ -430,7 +430,7 @@ footer{background:#0a0f12!important;box-shadow:0 calc(60*var(--u)) 0 #0a0f12}
 .wm{font-size:25.4vw!important;letter-spacing:-.06em!important;color:#2c2d32!important;border-top-color:rgba(255,255,255,.1)!important}
 @media(max-width:820px){.wm{font-size:24.2vw!important}}
 
-.on-hero header.top{border-bottom-color:transparent!important}
+header.top{border-bottom-color:transparent!important}
 @media(max-width:820px){.band:has(.ph0){height:96vw!important;min-height:0!important}.band .ph0{object-position:44% 50%}}
 #s-whole>.w>.lk{position:static!important}
 .step #tcl{display:grid;place-items:center}
@@ -621,7 +621,7 @@ section.big>.w>h2{padding-top:calc(30*var(--u))}
 @keyframes pIn{from{opacity:0;transform:translateY(calc(18*var(--u)))}}@keyframes rIn{from{opacity:0;transform:translateY(calc(8*var(--u)))}}@keyframes fIn{from{opacity:0}}
 .pick:not([hidden]){animation:pIn .55s .08s cubic-bezier(.2,.7,.2,1) backwards}
 .pick .who h2.ch,.pick .who .mut.ch,.pick .res.ch>*{animation:rIn .38s cubic-bezier(.2,.7,.2,1) backwards}.pick .res.ch>*:nth-child(2){animation-delay:.05s}.pick .res.ch>*:nth-child(n+3){animation-delay:.1s}
-.say.bk{animation:fIn .5s .12s ease-out backwards}
+.say.sayin{animation:fIn .5s .12s ease-out backwards}
 /* зручно влучити пальцем: видимий розмір той самий, зона натискання від 44px */
 .lk a,.ct a.num,.ct a.ml,.warn a{position:relative}.lk a::before,.ct a.num::before,.ct a.ml::before{content:"";position:absolute;inset:-12px -8px}.warn a::before{content:"";position:absolute;inset:-12px -10px}
 .calc input[type=range]{min-height:44px}
@@ -994,7 +994,7 @@ $('probs').addEventListener('change',e=>{st.prob=e.target.value;drawPick();soft(
 $('wis').insertAdjacentHTML('beforeend',[18,28,38,48].map(t=>`<button type="button" data-w="${t}" aria-label="Wisdom tooth ${t}, ${POS[t/10|0]}">${t}</button>`).join(''));
 $('wis').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.w)});
 const soft=e=>{e.classList.remove('ch');void e.offsetWidth;e.classList.add('ch')};
-const zoom=v=>{if(v&&scrollY)jump(0,0);if(!v)document.querySelector('.say').classList.add('bk');st.zoom=v;drawPick();place(true);turn.kick()};
+const zoom=v=>{if(v&&scrollY)jump(0,0);if(!v)document.querySelector('.say').classList.add('sayin');st.zoom=v;drawPick();place(true);turn.kick()};
 const pick=(t,f)=>{if(st.zoom&&t===st.tooth)return unzoom();snd.note(t,1);setMy(t);st.tooth=t;st.zoom?(drawPick(),tip(),['tn','td','res'].forEach(i=>soft($(i)))):zoom(true);if(f)tEl(t).focus({preventScroll:true})};
 const mv=d=>pick(st.tooth?ORDER[(ORDER.indexOf(st.tooth)+d+32)%32]:11);
 $('tg').addEventListener('keydown',e=>{const cur=+e.target.closest('g.t').dataset.t,i=SEEN.indexOf(cur),row=i<14?0:14,d={ArrowRight:1,ArrowLeft:-1}[e.key];
