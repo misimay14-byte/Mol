@@ -615,6 +615,17 @@ section.big>.w>h2{padding-top:calc(30*var(--u))}
 .fg>div:nth-child(2){grid-column:1/6!important}.fg>div:last-child{grid-column:6/-1!important}
 .hero .rgt{display:flex;flex-direction:column}.hero .rgt .go{order:1;margin-top:calc(16*var(--u))}.hero .rgt .tx{order:2;margin-top:calc(16*var(--u))}
 }
+/* автор сайту */
+.fg .by{color:#fff;display:flex;align-items:center;gap:.3em}.fg .by a{display:inline-flex!important;align-items:center;min-height:44px;margin:0;padding:0;color:#fff;text-decoration:none!important;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .62em)/100% 1px no-repeat!important}
+/* панель зуба з'являється м'яко: тільки прозорість і зсув униз, бо ширину читає place() */
+@keyframes pIn{from{opacity:0;transform:translateY(calc(18*var(--u)))}}@keyframes rIn{from{opacity:0;transform:translateY(calc(8*var(--u)))}}@keyframes fIn{from{opacity:0}}
+.pick:not([hidden]){animation:pIn .55s .08s cubic-bezier(.2,.7,.2,1) backwards}
+.pick .who h2.ch,.pick .who .mut.ch,.pick .res.ch>*{animation:rIn .38s cubic-bezier(.2,.7,.2,1) backwards}.pick .res.ch>*:nth-child(2){animation-delay:.05s}.pick .res.ch>*:nth-child(n+3){animation-delay:.1s}
+.say.bk{animation:fIn .5s .12s ease-out backwards}
+/* зручно влучити пальцем: видимий розмір той самий, зона натискання від 44px */
+.lk a,.ct a.num,.ct a.ml,.warn a{position:relative}.lk a::before,.ct a.num::before,.ct a.ml::before{content:"";position:absolute;inset:-12px -8px}.warn a::before{content:"";position:absolute;inset:-12px -10px}
+.calc input[type=range]{min-height:44px}
+@media(pointer:coarse){.agr .ck{min-height:44px}}
 </style>
 <script>if(!/(#|\/)(prices|clinic|booking|privacy|missing)\b/.test(location.href))document.documentElement.classList.add('on-hero')</script>
 </head>
@@ -775,7 +786,7 @@ const step=n=>{if(!O.isConnected)return;if(!t0)t0=n;const t=(n-t0)/1000,W=innerW
 <div class="cq" id="chQ"></div>
 <form id="chF"><input id="chI" maxlength="300" autocomplete="off" aria-label="Your question" placeholder="Ask about prices, pain or booking"><button class="asb" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/></svg></button></form></div>
 
-<footer><div class="w fg"><div><span>Demo site: the name, doctors, contacts, prices and guarantees are examples.</span><span>Prices are not a diagnosis. A dentist prescribes treatment after an examination.</span></div>
+<footer><div class="w fg"><div><span>Demo site: the name, doctors, contacts, prices and guarantees are examples.</span><span>Prices are not a diagnosis. A dentist prescribes treatment after an examination.</span><span class="by">Design: <a href="https://www.behance.net/mone88" target="_blank" rel="noopener author">Marina Snietilova</a></span></div>
 <div><h3>Information</h3><a href="/">Home</a><a href="/prices/">Services &amp; prices</a><a href="/clinic/">Clinic</a><a href="/booking/">Book a visit</a><a href="/privacy/">Privacy policy</a></div>
 <div><h3>Contacts</h3><p>32 Prykladna St, Kyiv<br>Mon–Sat, 9:00–20:00</p><a href="tel:0800000000">0 800 000 000</a><a href="mailto:hello@molarium.example" data-mail>hello@molarium.example</a></div></div><p class="wm" aria-hidden="true">Molarium</p></footer>
 <nav class="tabs" aria-label="Menu"><a href="/"><svg viewBox="0 0 24 24"><path d="M5 4q3.500-2.500 7 0 3.500-2.500 7 0c2.500 4 .5 7-.5 9s-1 7-2.500 8c-2.500 0-1.500-6-4-6s-1.500 6-4 6C6.500 20 6.500 15 5.500 13S2.500 8 5 4z"/></svg>Home</a><a href="/prices/"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M18 6h2M18 12h2M18 18h2"/></svg>Prices</a><a href="/clinic/"><svg viewBox="0 0 24 24"><path d="M4 21V5h16v16M2 21h20M12 8v6M9 11h6M10 21v-3h4v3"/></svg>Clinic</a><a href="/booking/"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>Book<span class="cnt" data-cnt hidden></span></a><button type="button" data-ask aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.500L7 20v-4H4z"/></svg>Ask</button></nav>
@@ -979,11 +990,12 @@ function drawPick(){const t=st.tooth;
  (c.ids.length?`<dl>${c.ids.length>1?c.ids.map(i=>`<div><dt>${by[i].name}</dt><dd class="num">${uah(by[i].price)}</dd></div>`).join(''):''}<div><dt>Visits</dt><dd>${c.vis}, ${c.time}</dd></div></dl><div class="act"><button class="b" data-go>Book with this tooth</button><button class="b o ${inn?'on':''}" data-addt>${inn?'Remove from plan':'Add to plan'}</button></div>`:`<div class="act"><a class="b o" href="/booking/">Book a consultation</a></div>`)+
  `<p class="mut sm">This is a typical case, not a diagnosis. A dentist will make the exact plan after an examination.</p>`;}
 $('probs').insertAdjacentHTML('beforeend',PROBS.map(([v,l])=>`<label><input type="radio" name="prob" value="${v}">${l}</label>`).join(''));
-$('probs').addEventListener('change',e=>{st.prob=e.target.value;drawPick();if(st.tooth)setMy(st.tooth)});
+$('probs').addEventListener('change',e=>{st.prob=e.target.value;drawPick();soft($('res'));if(st.tooth)setMy(st.tooth)});
 $('wis').insertAdjacentHTML('beforeend',[18,28,38,48].map(t=>`<button type="button" data-w="${t}" aria-label="Wisdom tooth ${t}, ${POS[t/10|0]}">${t}</button>`).join(''));
 $('wis').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.w)});
-const zoom=v=>{if(v&&scrollY)jump(0,0);st.zoom=v;drawPick();place(true);turn.kick()};
-const pick=(t,f)=>{if(st.zoom&&t===st.tooth)return unzoom();snd.note(t,1);setMy(t);st.tooth=t;st.zoom?(drawPick(),tip()):zoom(true);if(f)tEl(t).focus({preventScroll:true})};
+const soft=e=>{e.classList.remove('ch');void e.offsetWidth;e.classList.add('ch')};
+const zoom=v=>{if(v&&scrollY)jump(0,0);if(!v)document.querySelector('.say').classList.add('bk');st.zoom=v;drawPick();place(true);turn.kick()};
+const pick=(t,f)=>{if(st.zoom&&t===st.tooth)return unzoom();snd.note(t,1);setMy(t);st.tooth=t;st.zoom?(drawPick(),tip(),['tn','td','res'].forEach(i=>soft($(i)))):zoom(true);if(f)tEl(t).focus({preventScroll:true})};
 const mv=d=>pick(st.tooth?ORDER[(ORDER.indexOf(st.tooth)+d+32)%32]:11);
 $('tg').addEventListener('keydown',e=>{const cur=+e.target.closest('g.t').dataset.t,i=SEEN.indexOf(cur),row=i<14?0:14,d={ArrowRight:1,ArrowLeft:-1}[e.key];
  if(d)pick(SEEN[row+((i-row)+(row?-d:d)+14)%14],true);else if(e.key==='ArrowUp'||e.key==='ArrowDown')pick(SEEN[27-i],true);else if(e.key==='Enter'||e.key===' ')pick(cur,true);else return;e.preventDefault()});
